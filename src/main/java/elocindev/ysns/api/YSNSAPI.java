@@ -3,6 +3,7 @@ package elocindev.ysns.api;
 import elocindev.necronomicon.api.NecUtilsAPI;
 import elocindev.ysns.config.DisabledEntities;
 import elocindev.ysns.config.PerDimensionEntities;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
@@ -19,9 +20,11 @@ public class YSNSAPI {
             }
         }
 
+        RandomSource random = world.getRandom().fork();
+
         for (DimensionSpawnHolder holder : PerDimensionEntities.INSTANCE.dimensions) {
             if (parseEntry(holder.getEntityIdentifier(), entity_id) && parseEntry(holder.getDimension(), dimension_id)) {
-                return world.getRandom().nextFloat() > holder.getSpawnChance();
+                return random.nextFloat() > holder.getSpawnChance();
             }
         }
         
