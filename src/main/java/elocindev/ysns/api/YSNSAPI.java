@@ -20,7 +20,7 @@ public class YSNSAPI {
             }
         }
 
-        RandomSource random = world.getRandom().fork();
+        RandomSource random = RandomSource.create(System.nanoTime());
 
         for (DimensionSpawnHolder holder : PerDimensionEntities.INSTANCE.dimensions) {
             if (parseEntry(holder.getEntityIdentifier(), entity_id) && parseEntry(holder.getDimension(), dimension_id)) {
